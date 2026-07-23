@@ -1,4 +1,4 @@
-# NexusLLM — resilient multi-provider LLM gateway
+# ShortCircuit — resilient multi-provider LLM gateway
 
 A MERN backend service that sits in front of multiple free-tier LLM APIs
 (Groq, Gemini, HuggingFace) and applies real low-level-design patterns —
