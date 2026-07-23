@@ -11,15 +11,22 @@ function getUserId() {
 
 export const userId = getUserId();
 
+// In dev, Vite's proxy (vite.config.js) forwards "/api" to localhost:5000,
+// so the default "/api" works with no env var needed. In production the
+// frontend and backend live on different domains (e.g. Vercel + Render),
+// so set VITE_API_BASE_URL to your deployed backend's full URL,
+// e.g. https://nexusllm-backend.onrender.com/api
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
+
 export const api = axios.create({
-  baseURL: "/api",
+  baseURL: API_BASE,
   headers: { "x-user-id": userId },
 });
 
 /** Consumes the SSE completion endpoint. `onToken` fires per chunk,
  *  `onDone` fires once with final metadata, `onError` on failure. */
 export async function streamChat({ model, messages, temperature, maxTokens }, { onToken, onDone, onError }) {
-  const res = await fetch("/api/chat/stream", {
+  const res = await fetch(`${API_BASE}/chat/stream`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-user-id": userId },
     body: JSON.stringify({ model, messages, temperature, maxTokens }),
