@@ -58,7 +58,11 @@ with no key configured):
 
 - **Groq** (recommended, fast + generous free tier): https://console.groq.com/keys
 - **Gemini**: https://aistudio.google.com/apikey
-- **HuggingFace** (also powers RAG embeddings): https://huggingface.co/settings/tokens
+- **HuggingFace**: https://huggingface.co/settings/tokens
+
+RAG embeddings need no key: `all-MiniLM-L6-v2` runs inside the backend via
+`@huggingface/transformers` (downloaded once, ~23 MB). `backend/.npmrc` skips
+onnxruntime's optional CUDA download so installs stay small.
 
 You need a MongoDB instance. Either:
 - run one locally (`mongod`), or

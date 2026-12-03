@@ -1,8 +1,6 @@
 import { v4 as uuidv4 } from "uuid";
-import { HFProvider } from "../providers/HFProvider.js";
+import { embed } from "./LocalEmbedder.js";
 import DocumentChunk from "../models/DocumentChunk.js";
-
-const embedder = new HFProvider(process.env.HF_API_KEY);
 
 /** Simple fixed-size sliding-window chunker with overlap, word-based so we
  *  don't split mid-sentence too aggressively. */
@@ -33,16 +31,16 @@ function cosineSimilarity(a, b) {
 }
 
 class RAGServiceImpl {
-  /** Chunk, embed (HF free feature-extraction model), and persist a
+  /** Chunk, embed (local all-MiniLM-L6-v2, see LocalEmbedder.js), and persist a
    *  document. Returns the docId used to scope retrieval later. */
   async ingest({ text, filename, uploadedBy = "anonymous" }) {
     const docId = uuidv4();
     const chunks = chunkText(text);
 
-    // Embed sequentially to stay comfortably within HF's free rate limits.
+    // Embed sequentially to keep memory use low on small instances.
     const rows = [];
     for (let i = 0; i < chunks.length; i++) {
-      const embedding = await embedder.embed(chunks[i]);
+      const embedding = await embed(chunks[i]);
       rows.push({ docId, filename, chunkIndex: i, text: chunks[i], embedding, uploadedBy });
     }
     await DocumentChunk.insertMany(rows);
@@ -53,7 +51,7 @@ class RAGServiceImpl {
    *  scale of chunks a demo project accumulates; swap for a vector index
    *  (Atlas Vector Search, pgvector, etc.) if this needs to scale up. */
   async retrieve({ query, docId, topK = 4 }) {
-    const queryEmbedding = await embedder.embed(query);
+    const queryEmbedding = await embed(query);
     const filter = docId ? { docId } : {};
     const candidates = await DocumentChunk.find(filter).lean();
 
