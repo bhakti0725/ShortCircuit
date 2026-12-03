@@ -28,7 +28,7 @@ export class GeminiProvider extends LLMProvider {
     return turns;
   }
 
-  async complete({ messages, model = "gemini-1.5-flash", temperature = 0.7, maxTokens = 1024 }) {
+  async complete({ messages, model = "gemini-flash-latest", temperature = 0.7, maxTokens = 1024 }) {
     if (!this.apiKey) throw new Error("GEMINI_API_KEY missing");
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${this.apiKey}`;
     const res = await axios.post(
@@ -49,7 +49,7 @@ export class GeminiProvider extends LLMProvider {
     };
   }
 
-  async stream({ messages, model = "gemini-1.5-flash", temperature = 0.7, maxTokens = 1024 }, onToken) {
+  async stream({ messages, model = "gemini-flash-latest", temperature = 0.7, maxTokens = 1024 }, onToken) {
     if (!this.apiKey) throw new Error("GEMINI_API_KEY missing");
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${this.apiKey}`;
     const res = await axios.post(

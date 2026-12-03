@@ -30,7 +30,7 @@ export async function uploadDocument(req, res, next) {
 export async function ragQuery(req, res, next) {
   try {
     const userId = req.headers["x-user-id"] || req.body.userId || "anonymous";
-    const { query, docId, model = "groq:llama-3.1-8b-instant", topK = 4 } = req.body;
+    const { query, docId, model = "groq:openai/gpt-oss-20b", topK = 4 } = req.body;
     if (!query) return res.status(400).json({ error: "`query` is required" });
 
     const chunks = await RAGService.retrieve({ query, docId, topK });

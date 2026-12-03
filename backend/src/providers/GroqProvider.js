@@ -15,7 +15,7 @@ export class GroqProvider extends LLMProvider {
     this.apiKey = apiKey;
   }
 
-  async complete({ messages, model = "llama-3.1-8b-instant", temperature = 0.7, maxTokens = 1024 }) {
+  async complete({ messages, model = "openai/gpt-oss-20b", temperature = 0.7, maxTokens = 1024 }) {
     if (!this.apiKey) throw new Error("GROQ_API_KEY missing");
     const res = await axios.post(
       BASE_URL,
@@ -31,7 +31,7 @@ export class GroqProvider extends LLMProvider {
     };
   }
 
-  async stream({ messages, model = "llama-3.1-8b-instant", temperature = 0.7, maxTokens = 1024 }, onToken) {
+  async stream({ messages, model = "openai/gpt-oss-20b", temperature = 0.7, maxTokens = 1024 }, onToken) {
     if (!this.apiKey) throw new Error("GROQ_API_KEY missing");
     const res = await axios.post(
       BASE_URL,

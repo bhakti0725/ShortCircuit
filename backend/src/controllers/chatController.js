@@ -23,7 +23,7 @@ export async function postCompletion(req, res, next) {
   try {
     const userId = req.headers["x-user-id"] || req.body.userId || "anonymous";
     const { model, messages, templateName, templateVars, temperature, maxTokens, useCache } = req.body;
-    if (!model) return res.status(400).json({ error: "`model` is required, e.g. groq:llama-3.1-8b-instant" });
+    if (!model) return res.status(400).json({ error: "`model` is required, e.g. groq:openai/gpt-oss-20b" });
 
     const resolvedMessages = await resolveMessages({ messages, templateName, templateVars });
     if (!resolvedMessages?.length) return res.status(400).json({ error: "`messages` is required" });

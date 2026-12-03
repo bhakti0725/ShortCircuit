@@ -6,7 +6,7 @@ import SystemStatus from "./SystemStatus.jsx";
 
 export default function ChatWindow() {
   const [models, setModels] = useState([]);
-  const [model, setModel] = useState("groq:llama-3.1-8b-instant");
+  const [model, setModel] = useState("groq:openai/gpt-oss-20b");
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);

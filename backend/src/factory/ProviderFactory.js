@@ -5,7 +5,7 @@ import { HFProvider } from "../providers/HFProvider.js";
 /**
  * Factory Pattern - ProviderFactory
  * ---------------------------------
- * Model strings are addressed as "provider:model", e.g. "groq:llama-3.1-8b-instant".
+ * Model strings are addressed as "provider:model", e.g. "groq:openai/gpt-oss-20b".
  * The factory is the single place that knows how to turn that string into a
  * concrete LLMProvider instance + the bare model name to send upstream.
  * Providers are instantiated once and cached (they're stateless besides the
@@ -43,10 +43,10 @@ class ProviderFactoryImpl {
 
   listAvailable() {
     return [
-      { id: "groq:llama-3.1-8b-instant", label: "Groq · Llama 3.1 8B (fast)" },
-      { id: "groq:llama-3.3-70b-versatile", label: "Groq · Llama 3.3 70B" },
-      { id: "gemini:gemini-1.5-flash", label: "Gemini · 1.5 Flash" },
-      { id: "gemini:gemini-1.5-pro", label: "Gemini · 1.5 Pro" },
+      { id: "groq:openai/gpt-oss-20b", label: "Groq · GPT-OSS 20B (fast)" },
+      { id: "groq:openai/gpt-oss-120b", label: "Groq · GPT-OSS 120B" },
+      { id: "gemini:gemini-flash-latest", label: "Gemini · Flash (latest)" },
+      { id: "gemini:gemini-pro-latest", label: "Gemini · Pro (latest)" },
       { id: "huggingface:meta-llama/Llama-3.2-3B-Instruct", label: "HF · Llama 3.2 3B" },
     ];
   }

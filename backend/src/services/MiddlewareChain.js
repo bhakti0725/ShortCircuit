@@ -173,7 +173,7 @@ export async function runStreamingCompletion({ userId, modelString, messages, te
 
 function defaultModelFor(providerName) {
   return (
-    { groq: "llama-3.1-8b-instant", gemini: "gemini-1.5-flash", huggingface: "meta-llama/Llama-3.2-3B-Instruct" }[
+    { groq: "openai/gpt-oss-20b", gemini: "gemini-flash-latest", huggingface: "meta-llama/Llama-3.2-3B-Instruct" }[
       providerName
     ] || undefined
   );
